@@ -1,10 +1,8 @@
 # Install the Reid & Wise Case Platform on Windows
 
-For Windows 10 and 11. It takes about 10 minutes, and you don't need to know GitHub.
+For Windows 10 and 11.
 
-## Before you start
-
-Anyone can download the app; you don't need a GitHub account. To sign in and use it, you need an account on your team's server, which your administrator sets up for you.
+You don't need a GitHub account to download the app. To sign in, you need an account on your team's server. Your administrator sets it up and gives you the email and password.
 
 ## Step 1. Download the installer
 
@@ -15,30 +13,30 @@ The file `ReidWise-Case-Platform-Windows-Setup.exe` saves to your Downloads fold
 ## Step 2. Install the app
 
 1. Open your Downloads folder and double-click `ReidWise-Case-Platform-Windows-Setup.exe`.
-2. If Windows says "Windows protected your PC", choose **More info**, then **Run anyway**. This appears because the app is not yet signed with a paid certificate.
+2. If Windows says "Windows protected your PC", choose **More info**, then **Run anyway**. Windows shows this because the app is not signed with a code-signing certificate yet.
 3. Follow the installer. You don't need administrator rights.
 4. Open **Reid and Wise Case Platform** from the Start menu.
 
 ## Step 3. Connect to the office
 
-The app talks to the team server in the office over Tailscale, a private network.
+The app reaches the office server over Tailscale, a private network.
 
 1. Download Tailscale from [tailscale.com/download/windows](https://tailscale.com/download/windows) and install it.
 2. Sign in to Tailscale with the account your administrator gives you.
-3. In the app, enter the server address `http://case-server:7420`, then your work email and the password your administrator set for you.
+3. In the app, enter the server address `http://case-server:7420`, then the email and password your administrator gave you.
 
 If the app says it can't reach the server, check that the Tailscale icon in the taskbar shows "Connected" and that the office server PC is on.
 
-## Step 4 (one office computer only). Turn on USCIS status checks
+## Step 4. Turn on USCIS status checks (one computer only)
 
-Only the one computer that runs the twice-daily USCIS checks needs this. Skip it on every other computer.
+Do this only on the office computer that runs the twice-daily USCIS checks.
 
 1. Install [Google Chrome](https://www.google.com/chrome/) if it is not installed, and sign in to your everyday Chrome profile.
 2. In the app, open **Status checks** and choose **Set up Chrome checks**.
 3. In Chrome, open `chrome://extensions` and turn on **Developer mode** (top right). Choose **Load unpacked** and pick the folder the app shows you. Check that the extension id matches the one in the app.
 4. In the app, turn on **Run USCIS status checks on this computer**.
 
-If USCIS shows a "Verify you are human" check, the app stops and notifies you. Complete it yourself in Chrome; the app never clicks it.
+If USCIS shows a "Verify you are human" check, the app stops and notifies you. Complete it yourself in Chrome. The app never clicks it.
 
 ## Update or uninstall
 
@@ -47,7 +45,7 @@ If USCIS shows a "Verify you are human" check, the app stops and notifies you. C
 
 ## Install with an AI assistant (git clone)
 
-You can also have an AI coding assistant (Claude Code or Codex) download the source code with `git clone` and build the app on this computer. The source code is private: this works only if your GitHub account has been given access to `jyc-maker/case-platform-reidwise`. Open your assistant in a terminal, paste the whole block below, and let it run. It takes 15 to 30 minutes, most of it the first build. Use this only if the download above does not work for you, or if you were asked to build from source.
+You can also have an AI coding assistant (Claude Code or Codex) download the source code with `git clone` and build the app on this computer. The source code is private, so this works only if your GitHub account has been given access to `jyc-maker/case-platform-reidwise`. Open your assistant in a terminal, paste the whole block below, and let it run. The first build is slow. Use this only if the download does not work for you, or if you were asked to build from source.
 
 ```text
 Build and install the Reid & Wise Case Platform desktop app on this Windows computer from source. Do not change any code.

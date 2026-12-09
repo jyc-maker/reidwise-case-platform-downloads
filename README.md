@@ -9,4 +9,4 @@ Installers for the Reid & Wise Case Platform desktop app.
 
 All versions are listed under [Releases](https://github.com/jyc-maker/reidwise-case-platform-downloads/releases).
 
-The app is proprietary. Use is limited to the owner and parties the owner designates in writing. This repository holds only the installers and guides; the source code is private.
+The app is proprietary. Use is limited to the owner and parties the owner designates in writing. This repository holds only the installers and guides. The source code is private.

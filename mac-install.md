@@ -1,10 +1,8 @@
 # Install the Reid & Wise Case Platform on a Mac
 
-For Macs with Apple silicon (M1 or newer) on macOS 11 or later. To check, open the Apple menu > **About This Mac**: the "Chip" line should say Apple M1, M2, M3 or later. It takes about 10 minutes, and you don't need to know GitHub.
+For Macs with Apple silicon (M1 or newer) on macOS 11 or later. To check, open the Apple menu > **About This Mac**. The "Chip" line should say Apple M1 or a later chip.
 
-## Before you start
-
-Anyone can download the app; you don't need a GitHub account. To sign in and use it, you need an account on your team's server, which your administrator sets up for you.
+You don't need a GitHub account to download the app. To sign in, you need an account on your team's server. Your administrator sets it up and gives you the email and password.
 
 ## Step 1. Download the app
 
@@ -17,7 +15,7 @@ The file `ReidWise-Case-Platform-Mac.dmg` saves to your Downloads folder.
 1. Double-click `ReidWise-Case-Platform-Mac.dmg` in Downloads.
 2. In the window that opens, drag **Reid and Wise Case Platform** onto the **Applications** folder.
 3. Open **Applications** and double-click **Reid and Wise Case Platform**.
-4. The app is not yet signed with a paid Apple certificate, so macOS blocks the first launch. Choose **Done** (or **OK**), then open **System Settings > Privacy & Security**, scroll down, and choose **Open Anyway** next to the app's name. Confirm with your Mac password. You only do this once.
+4. The app is not signed with an Apple Developer certificate yet, so macOS blocks the first launch. Choose **Done** (or **OK**), then open **System Settings > Privacy & Security**, scroll down, and choose **Open Anyway** next to the app's name. Confirm with your Mac password. You only do this once.
 
 If macOS instead says the app "is damaged and can't be opened", open **Terminal** (in Applications > Utilities), paste this line, press Return, and open the app again:
 
@@ -27,24 +25,24 @@ xattr -dr com.apple.quarantine "/Applications/Reid and Wise Case Platform.app"
 
 ## Step 3. Connect to the office
 
-The app talks to the team server in the office over Tailscale, a private network.
+The app reaches the office server over Tailscale, a private network.
 
 1. Install Tailscale from the [Mac App Store](https://apps.apple.com/app/tailscale/id1475387142) or [tailscale.com/download/mac](https://tailscale.com/download/mac).
 2. Sign in to Tailscale with the account your administrator gives you.
-3. In the app, enter the server address `http://case-server:7420`, then your work email and the password your administrator set for you.
+3. In the app, enter the server address `http://case-server:7420`, then the email and password your administrator gave you.
 
 If the app says it can't reach the server, check that Tailscale in the menu bar shows "Connected" and that the office server PC is on.
 
-## Step 4 (one office computer only). Turn on USCIS status checks
+## Step 4. Turn on USCIS status checks (one computer only)
 
-Only the one computer that runs the twice-daily USCIS checks needs this. Skip it on every other computer.
+Do this only on the office computer that runs the twice-daily USCIS checks.
 
 1. Install [Google Chrome](https://www.google.com/chrome/) in Applications, and sign in to your everyday Chrome profile.
 2. In the app, open **Status checks** and choose **Set up Chrome checks**.
 3. In Chrome, open `chrome://extensions` and turn on **Developer mode** (top right). Choose **Load unpacked** and pick the folder the app shows you. Check that the extension id matches the one in the app.
 4. In the app, turn on **Run USCIS status checks on this computer**.
 
-If USCIS shows a "Verify you are human" check, the app stops and notifies you. Complete it yourself in Chrome; the app never clicks it.
+If USCIS shows a "Verify you are human" check, the app stops and notifies you. Complete it yourself in Chrome. The app never clicks it.
 
 ## Update or uninstall
 
@@ -59,7 +57,7 @@ If USCIS shows a "Verify you are human" check, the app stops and notifies you. C
 
 ## Install with an AI assistant (git clone)
 
-You can also have an AI coding assistant (Claude Code or Codex) download the source code with `git clone` and build the app on this computer. The source code is private: this works only if your GitHub account has been given access to `jyc-maker/case-platform-reidwise`. Open your assistant in a terminal, paste the whole block below, and let it run. It takes 15 to 30 minutes, most of it the first build. Use this only if the download above does not work for you, or if you were asked to build from source.
+You can also have an AI coding assistant (Claude Code or Codex) download the source code with `git clone` and build the app on this computer. The source code is private, so this works only if your GitHub account has been given access to `jyc-maker/case-platform-reidwise`. Open your assistant in a terminal, paste the whole block below, and let it run. The first build is slow. Use this only if the download does not work for you, or if you were asked to build from source.
 
 ```text
 Build and install the Reid & Wise Case Platform desktop app on this Mac from source. Do not change any code.
@@ -69,7 +67,7 @@ Build and install the Reid & Wise Case Platform desktop app on this Mac from sou
    - Node.js 22 or newer: from https://nodejs.org (LTS installer), or brew install node if Homebrew is installed
    - Rust: curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y, then source "$HOME/.cargo/env"
    Git comes with the Xcode command line tools.
-2. Download the source code (sign in to GitHub if asked; for a password, use a GitHub personal access token or run "gh auth login" first if the GitHub CLI is installed):
+2. Download the source code. If git asks for a password, use a GitHub personal access token, or run "gh auth login" first if the GitHub CLI is installed:
    git clone https://github.com/jyc-maker/case-platform-reidwise.git
    cd case-platform-reidwise
 3. Build the app:
