@@ -25,13 +25,14 @@ xattr -dr com.apple.quarantine "/Applications/Reid and Wise Case Platform.app"
 
 ## Step 3. Connect to the office
 
-The app reaches the office server over Tailscale, a private network.
+The app needs to reach your team's server.
 
-1. Install Tailscale from the [Mac App Store](https://apps.apple.com/app/tailscale/id1475387142) or [tailscale.com/download/mac](https://tailscale.com/download/mac).
-2. Sign in to Tailscale with the account your administrator gives you.
-3. In the app, enter the server address `http://case-server:7420`, then the email and password your administrator gave you.
+Your administrator tells you which server address to use.
 
-If the app says it can't reach the server, check that Tailscale in the menu bar shows "Connected" and that the office server PC is on.
+- **An address starting with `https://` or a number such as `http://192.168.1.20:7420`:** you don't need Tailscale. In the app, enter that address, then the email and password your administrator gave you.
+- **`http://case-server:7420`:** install Tailscale first, from the [Mac App Store](https://apps.apple.com/app/tailscale/id1475387142) or [tailscale.com/download/mac](https://tailscale.com/download/mac), and sign in with the account your administrator gives you. Then enter the address, email and password in the app.
+
+If the app says it can't reach the server, check that the server computer is on. If you use Tailscale, check that it shows "Connected" in the menu bar.
 
 ## Step 4. Turn on USCIS status checks (one computer only)
 

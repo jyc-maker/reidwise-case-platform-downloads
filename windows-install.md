@@ -19,13 +19,14 @@ The file `ReidWise-Case-Platform-Windows-Setup.exe` saves to your Downloads fold
 
 ## Step 3. Connect to the office
 
-The app reaches the office server over Tailscale, a private network.
+The app needs to reach your team's server.
 
-1. Download Tailscale from [tailscale.com/download/windows](https://tailscale.com/download/windows) and install it.
-2. Sign in to Tailscale with the account your administrator gives you.
-3. In the app, enter the server address `http://case-server:7420`, then the email and password your administrator gave you.
+Your administrator tells you which server address to use.
 
-If the app says it can't reach the server, check that the Tailscale icon in the taskbar shows "Connected" and that the office server PC is on.
+- **An address starting with `https://` or a number such as `http://192.168.1.20:7420`:** you don't need Tailscale. In the app, enter that address, then the email and password your administrator gave you.
+- **`http://case-server:7420`:** install Tailscale first. Download it from [tailscale.com/download/windows](https://tailscale.com/download/windows), install it, and sign in with the account your administrator gives you. Installing Tailscale on Windows needs administrator rights. Then enter the address, email and password in the app.
+
+If the app says it can't reach the server, check that the server computer is on. If you use Tailscale, check that its icon in the taskbar shows "Connected".
 
 ## Step 4. Turn on USCIS status checks (one computer only)
 
