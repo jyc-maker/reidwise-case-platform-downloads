@@ -122,4 +122,4 @@ Use this only to try the app before the office server is set up.
 
 4. In the app, sign in with server address `http://localhost:7420` and the email and password from `init`.
 
-The office server runs on a Windows PC: see the [server guide](https://github.com/jyc-maker/case-platform-reidwise/blob/main/docs/windows-server.md) (administrators only).
+The office server runs on a Windows PC: see the [server guide](windows-server.md) (administrators only).

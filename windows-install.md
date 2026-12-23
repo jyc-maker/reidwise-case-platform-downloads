@@ -78,4 +78,4 @@ After it finishes, continue with Step 3 above.
 
 ---
 
-Setting up the team server on the office PC is a separate job for the administrator: see the [server guide](https://github.com/jyc-maker/case-platform-reidwise/blob/main/docs/windows-server.md) (administrators only).
+Setting up the team server on the office PC is a separate job for the administrator: see the [server guide](windows-server.md) (administrators only).
