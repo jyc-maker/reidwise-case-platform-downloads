@@ -7,7 +7,7 @@ You need one PC that stays on during office hours, and two files. Download [case
 ## 1. Name the PC case-server and install Tailscale
 
 1. Download Tailscale for Windows from tailscale.com/download and install it on the server PC. Sign in to your firm's tailnet. Install it on each teammate's computer too, with the same account.
-2. Open the Tailscale admin console, Machines, find the server PC, and rename it to `case-server`. Teammates then connect to `http://case-server:7420`. If you move the server later, move the name.
+2. Open the Tailscale admin console, Machines, find the server PC, and rename it to `case-server`. Teammates then connect to `http://case-server:7420`. If you move the server to another PC later, give the new PC this name.
 3. Do not forward port 7420 on the router. If Windows Firewall asks about `case-server.exe`, allow the private network only.
 
 ## 2. Install Postgres
@@ -30,7 +30,18 @@ $env:DATABASE_URL = "postgres://postgres:YOUR_PASSWORD@localhost:5432/case_platf
 .\case-server.exe init --team "Your Firm" --email you@yourfirm.example --name "Your Name"
 ```
 
-When you are moving from another PC, skip `init` and run `restore` instead.
+When you are moving from another PC, skip `init`. On the old PC, stop the server and save a backup (set `DATABASE_URL` first, as above):
+
+```powershell
+Stop-ScheduledTask CaseServer
+.\case-server.exe backup --out backup.json.gz
+```
+
+Copy the file to the new PC and load it there after `migrate`. It holds every client name and case detail, so keep it private and delete the copies when you are done.
+
+```powershell
+.\case-server.exe restore --from backup.json.gz
+```
 
 Add each member in the same window. The role is `attorney`, `staff` or `admin`.
 
@@ -45,7 +56,7 @@ Open PowerShell as administrator:
 ```powershell
 cd C:\CaseServer
 Unblock-File .\install-server.ps1
-Set-ExecutionPolicy -Scope Process RemoteSigned
+Set-ExecutionPolicy -Scope Process RemoteSigned -Force
 .\install-server.ps1 -DatabaseUrl "postgres://postgres:YOUR_PASSWORD@localhost:5432/case_platform"
 ```
 
