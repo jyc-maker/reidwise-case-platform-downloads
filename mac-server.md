@@ -13,7 +13,7 @@ The Mac must be Apple silicon, stay on, and stay awake during office hours.
 
 The local address is the safer choice: nothing is exposed to the internet. Use Funnel only when the Mac is not on the office network.
 
-With Funnel, the sign-in page is on the public internet. Anyone who finds the address can try passwords. The server limits repeated sign-in attempts, but give every member a long, unique password. Teammates who can install Tailscale can still use `http://case-server:7420` privately.
+With Funnel, the sign-in page is on the public internet. Anyone who finds the address can try passwords. The server limits repeated sign-in attempts, but give every member a long, unique password. Everyone uses the same `https://` address, whether or not they have Tailscale.
 
 ## 1. Install Postgres and the server
 
@@ -51,7 +51,33 @@ export DATABASE_URL="postgres://$(whoami)@localhost:5432/case_platform"
 
 You choose this email. `init` asks for a password twice. That email and password are the admin sign-in for the app. Use a long password, because with Funnel the sign-in page is public.
 
-Add each member with `./case-server add-member --email name@yourfirm.example --name "Full Name" --role staff`. The role is `attorney`, `staff` or `admin`.
+Add each member with the command below. In a new Terminal window, run the `cd` and `export` lines above first.
+
+```
+./case-server add-member --email name@yourfirm.example --name "Full Name" --role staff
+```
+
+The role is `attorney`, `staff` or `admin`. Each person can replace their password with **Change password** at the top of the app.
+
+To give new members the same starting password, set it in the same Terminal window before you run `add-member`:
+
+```
+export CASE_DEFAULT_PASSWORD="YOUR_STARTING_PASSWORD"
+./case-server add-member --email name@yourfirm.example --name "Full Name" --role staff
+```
+
+The app makes each person choose their own password at first sign-in. Until someone signs in for the first time, anyone who knows their email and the starting password can sign in as them, so add people just before they start. Update the server and the apps before you use this.
+
+If someone forgets their password, reset it:
+
+```
+cd ~/CaseServer
+export DATABASE_URL="postgres://$(whoami)@localhost:5432/case_platform"
+unset CASE_DEFAULT_PASSWORD
+./case-server reset-password --email name@yourfirm.example
+```
+
+The command asks you for a temporary password. Make up a different one each time and give it only to that person. Don't reuse the starting password here: everyone at the firm may know it, and could sign in as them first. The reset signs the person out everywhere and makes them choose a new password at the next sign-in.
 
 If you are moving from another server, skip `init` and run `./case-server restore --from <backup file>` instead.
 

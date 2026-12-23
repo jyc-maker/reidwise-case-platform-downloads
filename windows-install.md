@@ -26,6 +26,8 @@ Your administrator tells you which server address to use.
 - **An address starting with `https://` or a number such as `http://192.168.1.20:7420`:** you don't need Tailscale. In the app, enter that address, then the email and password your administrator gave you.
 - **`http://case-server:7420`:** install Tailscale first. Download it from [tailscale.com/download/windows](https://tailscale.com/download/windows), install it, and sign in with the account your administrator gives you. Installing Tailscale on Windows needs administrator rights. Then enter the address, email and password in the app.
 
+If your administrator gave you a starting password, the app asks you to choose a new one at first sign-in. After you sign in, you can change your password at any time. Choose **Change password** at the top of the app, type the current password, then the new one twice. The new password needs at least 8 characters. You stay signed in on this computer and are signed out everywhere else.
+
 If the app says it can't reach the server, check that the server computer is on. If you use Tailscale, check that its icon in the taskbar shows "Connected".
 
 ## Step 4. Turn on USCIS status checks (one computer only)
@@ -78,4 +80,4 @@ After it finishes, continue with Step 3 above.
 
 ---
 
-Setting up the team server on the office PC is a separate job for the administrator: see the [server guide](windows-server.md) (administrators only).
+Setting up the team server is a separate job for the administrator. Follow the guide for the computer that will run it: [Windows PC](windows-server.md) or [Mac](mac-server.md).

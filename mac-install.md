@@ -32,6 +32,8 @@ Your administrator tells you which server address to use.
 - **An address starting with `https://` or a number such as `http://192.168.1.20:7420`:** you don't need Tailscale. In the app, enter that address, then the email and password your administrator gave you.
 - **`http://case-server:7420`:** install Tailscale first, from the [Mac App Store](https://apps.apple.com/app/tailscale/id1475387142) or [tailscale.com/download/mac](https://tailscale.com/download/mac), and sign in with the account your administrator gives you. Then enter the address, email and password in the app.
 
+If your administrator gave you a starting password, the app asks you to choose a new one at first sign-in. After you sign in, you can change your password at any time. Choose **Change password** at the top of the app, type the current password, then the new one twice. The new password needs at least 8 characters. You stay signed in on this computer and are signed out everywhere else.
+
 If the app says it can't reach the server, check that the server computer is on. If you use Tailscale, check that it shows "Connected" in the menu bar.
 
 ## Step 4. Turn on USCIS status checks (one computer only)
@@ -101,6 +103,7 @@ Use this only to try the app before the office server is set up.
 
    ```
    brew install postgresql@16
+   export PATH="$(brew --prefix postgresql@16)/bin:$PATH"
    brew services start postgresql@16
    createdb case_platform
    ```
@@ -122,4 +125,4 @@ Use this only to try the app before the office server is set up.
 
 4. In the app, sign in with server address `http://localhost:7420` and the email and password from `init`.
 
-The office server runs on a Windows PC: see the [server guide](windows-server.md) (administrators only).
+To set up the real team server, follow the guide for the computer that will run it: [Windows PC](windows-server.md) or [Mac](mac-server.md) (administrators only).

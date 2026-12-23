@@ -1,11 +1,13 @@
 # Install the server on a Windows office PC
 
-You need one PC that stays on during office hours, and two files. Download [case-server.exe](https://github.com/jyc-maker/reidwise-case-platform-downloads/releases/latest/download/case-server.exe) and [install-server.ps1](https://github.com/jyc-maker/reidwise-case-platform-downloads/releases/latest/download/install-server.ps1). (You can also build them with `cargo build --release -p case-server` and take the script from `scripts/windows/`.) Put them in a folder of their own outside any user folder, for example `C:\CaseServer`. The install script in step 4 locks that folder so only administrators can change it.
+Setting this up needs administrator rights on the PC. If you don't have them, [run the server on a Mac](mac-server.md) instead.
+
+You need one PC that stays on during office hours, and two files. Download [case-server.exe](https://github.com/jyc-maker/reidwise-case-platform-downloads/releases/latest/download/case-server.exe) and [install-server.ps1](https://github.com/jyc-maker/reidwise-case-platform-downloads/releases/latest/download/install-server.ps1). Put them in a folder of their own outside any user folder, for example `C:\CaseServer`. The install script in step 4 locks that folder so only administrators can change it.
 
 ## 1. Name the PC case-server and install Tailscale
 
 1. Download Tailscale for Windows from tailscale.com/download and install it on the server PC. Sign in to your firm's tailnet. Install it on each teammate's computer too, with the same account.
-2. Open the Tailscale admin console, Machines, find the server PC, and rename it to `case-server`. Teammates then connect to `http://case-server:7420`. If you move the server later, move the name (see "Move the server to another office PC" in `crates/server/README.md`).
+2. Open the Tailscale admin console, Machines, find the server PC, and rename it to `case-server`. Teammates then connect to `http://case-server:7420`. If you move the server later, move the name.
 3. Do not forward port 7420 on the router. If Windows Firewall asks about `case-server.exe`, allow the private network only.
 
 ## 2. Install Postgres
@@ -30,14 +32,24 @@ $env:DATABASE_URL = "postgres://postgres:YOUR_PASSWORD@localhost:5432/case_platf
 
 When you are moving from another PC, skip `init` and run `restore` instead.
 
+Add each member in the same window. The role is `attorney`, `staff` or `admin`.
+
+```powershell
+.\case-server.exe add-member --email name@yourfirm.example --name "Full Name" --role staff
+```
+
 ## 4. Run the server at startup
 
 Open PowerShell as administrator:
 
 ```powershell
 cd C:\CaseServer
+Unblock-File .\install-server.ps1
+Set-ExecutionPolicy -Scope Process RemoteSigned
 .\install-server.ps1 -DatabaseUrl "postgres://postgres:YOUR_PASSWORD@localhost:5432/case_platform"
 ```
+
+The `Unblock-File` and `Set-ExecutionPolicy` lines let this window run the downloaded script. They don't change the setting for other windows.
 
 This lets only administrators and the system change the folder (the task runs its files as SYSTEM; other users can still read and run them), writes `case-server.env` (readable by administrators and the system only), registers a scheduled task named `CaseServer` that runs `case-server serve` at startup, and starts it. Logs go to `case-server.log` in the same folder.
 
@@ -48,7 +60,7 @@ This lets only administrators and the system change the folder (the task runs it
 
 Alternative: if you prefer a Windows service, `nssm install CaseServer C:\CaseServer\case-server.exe serve` works too. Set `DATABASE_URL` in nssm's Environment tab. Do not use both.
 
-The database password may not contain `"`, `%`, `^`, `&`, `|`, `<`, `>`. Percent-encode other special characters in the URL.
+Use only letters, numbers, `-` and `_` in the database password. The install script refuses some other characters, and the rest can break the database address.
 
 ## 5. Install the desktop app
 
