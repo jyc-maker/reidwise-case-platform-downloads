@@ -2,7 +2,7 @@
 
 For Macs with Apple silicon (M1 or newer) on macOS 11 or later. To check, open the Apple menu > **About This Mac**. The "Chip" line should say Apple M1 or a later chip.
 
-You don't need a GitHub account to download the app. To sign in, you need an account on your team's server. Your administrator sets it up and gives you the email and password.
+You don't need a GitHub account to download the app. You make your own account in the app with your @reidwise.com email address. Ask your administrator for the server address.
 
 ## Step 1. Download the app
 
@@ -29,10 +29,12 @@ The app needs to reach your team's server.
 
 Your administrator tells you which server address to use.
 
-- **An address starting with `https://` or a number such as `http://192.168.1.20:7420`:** you don't need Tailscale. In the app, enter that address, then the email and password your administrator gave you.
-- **`http://case-server:7420`:** install Tailscale first, from the [Mac App Store](https://apps.apple.com/app/tailscale/id1475387142) or [tailscale.com/download/mac](https://tailscale.com/download/mac), and sign in with the account your administrator gives you. Then enter the address, email and password in the app.
+- **An address starting with `https://` or a number such as `http://192.168.1.20:7420`:** you don't need Tailscale. Enter that address in the app.
+- **`http://case-server:7420`:** install Tailscale first, from the [Mac App Store](https://apps.apple.com/app/tailscale/id1475387142) or [tailscale.com/download/mac](https://tailscale.com/download/mac), and sign in with the account your administrator gives you. Then enter the address in the app.
 
-If your administrator gave you a starting password, the app asks you to choose a new one at first sign-in. After you sign in, you can change your password at any time. Choose **Change password** at the top of the app, type the current password, then the new one twice. The new password needs at least 8 characters. You stay signed in on this computer and are signed out everywhere else.
+The first time, choose **Register** under **Sign in**. Enter your name, your @reidwise.com email address and a password of at least 8 characters, typed twice. The app signs you in and opens the cases. After that, sign in with the same email and password.
+
+If your administrator already made your account, sign in with the email and password they gave you. If that is a starting password, the app asks you to choose a new one at first sign-in. After you sign in, you can change your password at any time. Choose **Change password** at the top of the app, type the current password, then the new one twice. The new password needs at least 8 characters. You stay signed in on this computer and are signed out everywhere else.
 
 If the app says it can't reach the server, check that the server computer is on. If you use Tailscale, check that it shows "Connected" in the menu bar.
 
