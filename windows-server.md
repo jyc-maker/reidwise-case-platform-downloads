@@ -34,13 +34,13 @@ When you are moving from another PC, skip `init`. On the old PC, stop the server
 
 ```powershell
 Stop-ScheduledTask CaseServer
-.\case-server.exe backup --out backup.json.gz
+.\case-server.exe backup --out $HOME\case-backup.json.gz
 ```
 
-Copy the file to the new PC and load it there after `migrate`. It holds every client name and case detail, so keep it private and delete the copies when you are done.
+Copy the file to your user folder on the new PC and load it there instead of running `init`. It holds every client name and case detail, so keep it private and delete the copies when you are done.
 
 ```powershell
-.\case-server.exe restore --from backup.json.gz
+.\case-server.exe restore --from $HOME\case-backup.json.gz
 ```
 
 Add each member in the same window. The role is `attorney`, `staff` or `admin`.
